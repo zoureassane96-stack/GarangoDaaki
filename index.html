@@ -7393,7 +7393,52 @@ alert('Notifications activées avec succès !')
 setInterval(refreshUnreadCount,15000);
 window.addEventListener('focus',refreshUnreadCount);
 
+async function loadPublicBroadcast(){
+  const section=document.getElementById('publicBroadcast');
+  const root=document.getElementById('publicBroadcastList');
 
+  try{
+    const {data,error}=await supabaseClient
+      .from('broadcast_messages')
+      .select('id,title,content,created_at')
+      .order('created_at',{ascending:false})
+      .limit(10);
+
+    if(error)throw error;
+
+    if(!data||!data.length){
+      section.hidden=true;
+      return;
+    }
+
+    root.replaceChildren();
+
+    data.forEach(item=>{
+      const card=document.createElement('div');
+      card.style.cssText='padding:10px 0;border-bottom:1px solid #cbded1';
+
+      const title=document.createElement('strong');
+      title.textContent=item.title;
+      title.style.cssText='display:block;color:#064b35;margin-bottom:5px';
+
+      const content=document.createElement('p');
+      content.textContent=item.content;
+      content.style.cssText='margin:0 0 6px;line-height:1.5;color:#263b30';
+
+      const date=document.createElement('small');
+      date.textContent=new Date(item.created_at).toLocaleString('fr-FR');
+      date.style.color='#66776c';
+
+      card.append(title,content,date);
+      root.append(card);
+    });
+
+    section.hidden=false;
+
+  }catch(error){
+    console.error('Erreur annonces générales :',error);
+  }
+}
 async function syncSession(){
   const { data, error } = await supabaseClient.auth.getSession();
 
@@ -7408,6 +7453,11 @@ async function syncSession(){
 
 async function initialize(){
   try{
+      try{
+    await loadPublicBroadcast();
+  }catch(error){
+    console.error('Erreur messages généraux :',error);
+      }
     await syncSession();
   }catch(error){
     console.error('Erreur de session :', error);
