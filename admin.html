@@ -519,7 +519,40 @@ nav button.active{background:var(--green);color:#fff}
     </div>
 
   </section>
+<!-- MESSAGES GÉNÉRAUX AUX UTILISATEURS -->
+<section id="broadcastPage" class="hidden">
+  <h2>📢 Messages aux utilisateurs</h2>
 
+  <p class="muted">
+    Envoie une information ou une annonce officielle à tous les utilisateurs de GarangoDaaki.
+  </p>
+
+  <div class="panel">
+    <label for="broadcastTitle">Titre du message</label>
+    <input id="broadcastTitle" type="text"
+      maxlength="120"
+      placeholder="Ex. : Information importante">
+
+    <label for="broadcastContent">Contenu du message</label>
+    <textarea id="broadcastContent"
+      maxlength="2000"
+      rows="6"
+      placeholder="Écris ton message ici…"
+      style="width:100%;padding:13px;border:1px solid #cbd8d0;border-radius:9px;font:inherit;resize:vertical"></textarea>
+
+    <div class="actions">
+      <button class="primary" id="broadcastSendBtn" type="button">
+        📢 Envoyer à tous les utilisateurs
+      </button>
+    </div>
+
+    <div id="broadcastStatus" class="notice hidden" role="status"></div>
+  </div>
+
+  <div id="broadcastHistory">
+    <div class="empty">Les messages envoyés apparaîtront ici.</div>
+  </div>
+</section>
   <!-- HISTORIQUE DES ACTIONS -->
   <section id="historyPage" class="hidden">
 
