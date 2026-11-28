@@ -2518,6 +2518,45 @@ padding:10px 0;
 #listingGrid .listing-seller[hidden]{
   display:none !important;
 }
+  /* LIENS DU PIED DE PAGE */
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  margin:14px 0;
+}
+
+.footer-links a{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 11px;
+  border:1px solid #ffffff45;
+  border-radius:9px;
+  background:#ffffff12;
+  color:#ffffff !important;
+  text-decoration:none !important;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+  transition:background .2s ease;
+}
+
+.footer-links a:hover{
+  background:#f58216;
+  color:#ffffff !important;
+}
+
+@media(max-width:600px){
+  .footer-links{
+    gap:8px;
+  }
+
+  .footer-links a{
+    font-size:12px;
+    padding:8px 10px;
+  }
+}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
