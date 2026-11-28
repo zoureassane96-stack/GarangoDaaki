@@ -1456,6 +1456,18 @@ async function loadBroadcastMessages(){
     root.append(card);
   });
 }
+  $('toggleBroadcastForm').addEventListener('click',()=>{
+  const panel=$('broadcastFormPanel');
+  const btn=$('toggleBroadcastForm');
+
+  const isOpen=!panel.hidden;
+
+  panel.hidden=isOpen;
+
+  btn.textContent=isOpen
+    ? '➕ Nouveau message'
+    : '✏️ Masquer le formulaire';
+});
 $('broadcastSendBtn').addEventListener('click',async()=>{
   const title=$('broadcastTitle').value.trim();
   const content=$('broadcastContent').value.trim();
