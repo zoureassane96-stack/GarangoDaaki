@@ -4961,6 +4961,37 @@ box.appendChild(contactBox);
 }
 
 function showDetails(item){
+    // Compter une seule consultation par annonce et par session
+  if(!window.gdCountedViews){
+    window.gdCountedViews=new Set();
+  }
+
+  const viewKey=String(item.id);
+  let alreadyViewed=false;
+
+  try{
+    alreadyViewed=sessionStorage.getItem('gd_viewed_'+viewKey)==='1';
+  }catch(error){}
+
+  if(!alreadyViewed&&!window.gdCountedViews.has(viewKey)){
+    window.gdCountedViews.add(viewKey);
+
+    supabaseClient.rpc('increment_listing_view',{
+      p_listing_id:item.id
+    }).then(({error})=>{
+      if(!error){
+        try{
+          sessionStorage.setItem('gd_viewed_'+viewKey,'1');
+        }catch(error){}
+      }else{
+        window.gdCountedViews.delete(viewKey);
+        console.error('Erreur compteur de vues :',error);
+      }
+    }).catch(error=>{
+      window.gdCountedViews.delete(viewKey);
+      console.error('Erreur compteur de vues :',error);
+    });
+  }
     // Mise à jour du référencement de l'annonce
   const originalTitle = 'GarangoDaaki — Toutes les opportunités du Centre-Est';
 
