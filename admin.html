@@ -1584,7 +1584,11 @@ if(btn.dataset.page==='history'){
     note('message','Erreur historique : '+err.message,true);
   });
 }
-
+if(btn.dataset.page==='broadcast'){
+  loadBroadcastMessages().catch(err=>{
+    note('message','Erreur des messages : '+err.message,true);
+  });
+}
 });
 async function loadAllListings(){
   const root=$('allListings');
