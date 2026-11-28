@@ -3560,6 +3560,44 @@ reviewModal.addEventListener('click',e=>{
     closeReviewForm();
   }
 });
+  /* OUVERTURE DES PAGES D'INFORMATION */
+function openInfoPage(page){
+  closeInfoPage();
+
+  const pages = {
+    about:'aboutModal',
+    terms:'termsModal',
+    privacy:'privacyModal'
+  };
+
+  const modal = document.getElementById(pages[page]);
+
+  if(modal){
+    modal.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+}
+
+/* FERMETURE DES PAGES D'INFORMATION */
+function closeInfoPage(){
+  ['aboutModal','termsModal','privacyModal'].forEach(id=>{
+    const modal=document.getElementById(id);
+    if(modal) modal.classList.remove('open');
+  });
+
+  document.body.style.overflow='';
+}
+
+/* FERMETURE EN CLIQUANT À L'EXTÉRIEUR */
+['aboutModal','termsModal','privacyModal'].forEach(id=>{
+  const modal=document.getElementById(id);
+
+  if(modal){
+    modal.addEventListener('click',e=>{
+      if(e.target===modal) closeInfoPage();
+    });
+  }
+});
 function setStatus(id,msg,isError=false){const el=document.getElementById(id);el.textContent=msg;el.style.color=isError?'#b42318':'var(--green)'}
 
 /* COMPTEUR DES MESSAGES NON LUS */
