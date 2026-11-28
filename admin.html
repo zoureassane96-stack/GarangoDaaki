@@ -1421,11 +1421,36 @@ async function loadBroadcastMessages(){
       new Date(item.created_at).toLocaleString('fr-FR')
     );
 
-    card.append(title,content,date);
+    const deleteBtn=make('button','secondary','🗑️ Supprimer');
+    deleteBtn.type='button';
+    deleteBtn.style.marginTop='12px';
+
+    deleteBtn.addEventListener('click',async()=>{
+      if(!confirm('Supprimer définitivement ce message ?'))return;
+
+      deleteBtn.disabled=true;
+
+      try{
+        const {error}=await db
+          .from('broadcast_messages')
+          .delete()
+          .eq('id',item.id);
+
+        if(error)throw error;
+
+        note('broadcastStatus','Message supprimé avec succès.');
+        await loadBroadcastMessages();
+
+      }catch(err){
+        note('broadcastStatus','Erreur : '+err.message,true);
+        deleteBtn.disabled=false;
+      }
+    });
+
+    card.append(title,content,date,deleteBtn);
     root.append(card);
   });
 }
-
 $('broadcastSendBtn').addEventListener('click',async()=>{
   const title=$('broadcastTitle').value.trim();
   const content=$('broadcastContent').value.trim();
