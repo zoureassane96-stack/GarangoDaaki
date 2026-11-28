@@ -7400,9 +7400,10 @@ async function loadPublicBroadcast(){
   try{
     const {data,error}=await supabaseClient
       .from('broadcast_messages')
-      .select('id,title,content,created_at')
-      .order('created_at',{ascending:false})
-      .limit(10);
+      .select('id,title,content,created_at,expires_at')
+.or('expires_at.is.null,expires_at.gt.'+new Date().toISOString())
+.order('created_at',{ascending:false})
+.limit(10);
 
     if(error)throw error;
 
