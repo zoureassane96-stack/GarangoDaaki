@@ -1394,7 +1394,77 @@ async function refreshNavBadges(){
     }
   }
 }
+async function loadBroadcastMessages(){
+  const root=$('broadcastHistory');
+  root.replaceChildren(make('div','empty','Chargement des messages…'));
 
+  const {data,error}=await db
+    .from('broadcast_messages')
+    .select('id,title,content,created_at')
+    .order('created_at',{ascending:false})
+    .limit(30);
+
+  if(error)throw error;
+
+  root.replaceChildren();
+
+  if(!data||!data.length){
+    root.append(make('div','empty','Aucun message envoyé pour le moment.'));
+    return;
+  }
+
+  data.forEach(item=>{
+    const card=make('div','panel');
+    const title=make('h3','',item.title);
+    const content=make('p','',item.content);
+    const date=make('small','muted',
+      new Date(item.created_at).toLocaleString('fr-FR')
+    );
+
+    card.append(title,content,date);
+    root.append(card);
+  });
+}
+
+$('broadcastSendBtn').addEventListener('click',async()=>{
+  const title=$('broadcastTitle').value.trim();
+  const content=$('broadcastContent').value.trim();
+  const btn=$('broadcastSendBtn');
+
+  if(!title||!content){
+    note('broadcastStatus','Remplis le titre et le contenu du message.',true);
+    return;
+  }
+
+  if(!currentAdmin){
+    note('broadcastStatus','Connexion administrateur nécessaire.',true);
+    return;
+  }
+
+  btn.disabled=true;
+
+  try{
+    const {error}=await db
+      .from('broadcast_messages')
+      .insert({
+        title,
+        content,
+        created_by:currentAdmin.id
+      });
+
+    if(error)throw error;
+
+    $('broadcastTitle').value='';
+    $('broadcastContent').value='';
+    note('broadcastStatus','Message envoyé avec succès à tous les visiteurs.');
+    await loadBroadcastMessages();
+
+  }catch(err){
+    note('broadcastStatus','Erreur : '+err.message,true);
+  }finally{
+    btn.disabled=false;
+  }
+});
 async function refreshEverything(){
   clearNote('message');
 
