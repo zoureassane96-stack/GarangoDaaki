@@ -1499,16 +1499,20 @@ $('broadcastSendBtn').addEventListener('click',async()=>{
   try{
     const {error}=await db
       .from('broadcast_messages')
-      .insert({
-        title,
-        content,
-        created_by:currentAdmin.id
-      });
+     .insert({
+  title,
+  content,
+  created_by:currentAdmin.id,
+  expires_at: $('broadcastExpiresAt').value
+    ? $('broadcastExpiresAt').value + 'T23:59:59+00:00'
+    : null
+}); 
 
     if(error)throw error;
 
     $('broadcastTitle').value='';
     $('broadcastContent').value='';
+    $('broadcastExpiresAt').value='';
     note('broadcastStatus','Message envoyé avec succès à tous les visiteurs.');
     await loadBroadcastMessages();
 
