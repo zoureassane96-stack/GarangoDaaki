@@ -3660,8 +3660,8 @@ function openInfoPage(page){
   const pages = {
     about:'aboutModal',
     terms:'termsModal',
-    privacy:'privacyModal'
-    contact:'contactModal'
+    privacy:'privacyModal',
+contact:'contactModal'
   };
 
   const modal = document.getElementById(pages[page]);
@@ -3674,7 +3674,7 @@ function openInfoPage(page){
 
 /* FERMETURE DES PAGES D'INFORMATION */
 function closeInfoPage(){
-  ['aboutModal','termsModal','privacyModal'].forEach(id=>{
+ ['aboutModal','termsModal','privacyModal','contactModal'].forEach(id=>{
     const modal=document.getElementById(id);
     if(modal) modal.classList.remove('open');
   });
