@@ -538,6 +538,17 @@ nav button.active{background:var(--green);color:#fff}
         placeholder="Ex. : Information importante">
 
       <label for="broadcastContent">Contenu du message</label>
+      <label for="broadcastExpiresAt">
+  📅 Date de fin de publication (facultatif)
+</label>
+<input
+  id="broadcastExpiresAt"
+  type="date"
+  style="width:100%;padding:12px;border:1px solid #cbd8d0;border-radius:9px;font:inherit;margin-bottom:12px"
+>
+<small class="muted">
+  Après cette date, le message disparaîtra automatiquement du site.
+</small>
       <textarea id="broadcastContent"
         maxlength="2000"
         rows="6"
