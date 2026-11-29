@@ -811,6 +811,53 @@ async function loadStats(){
     root.append(row);
   });
 }
+  async function loadMonthlyUserGrowth(){
+  const root=$('monthlyUserGrowth');
+
+  root.replaceChildren(
+    make('div','empty','Chargement du graphique…')
+  );
+
+  const {data,error}=await db.rpc('admin_monthly_user_growth');
+
+  if(error)throw error;
+
+  root.replaceChildren();
+
+  if(!data||!data.length){
+    root.append(
+      make('div','empty','Aucune donnée disponible.')
+    );
+    return;
+  }
+
+  const max=Math.max(...data.map(item=>Number(item.total)||0),1);
+
+  const chart=make('div','');
+  chart.style.cssText='display:flex;align-items:flex-end;gap:8px;height:190px;padding:15px 0 5px;overflow-x:auto';
+
+  data.forEach(item=>{
+    const column=make('div','');
+    column.style.cssText='flex:1;min-width:35px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px';
+
+    const value=Number(item.total)||0;
+
+    const number=make('strong','',String(value));
+    number.style.fontSize='12px';
+
+    const bar=make('div','');
+    bar.style.cssText='width:70%;max-width:34px;min-height:3px;background:#08734d;border-radius:6px 6px 0 0';
+    bar.style.height=(value/max*125)+'px';
+
+    const label=make('span','muted',item.month_label);
+    label.style.cssText='font-size:10px;white-space:nowrap;transform:rotate(-35deg);transform-origin:center top;margin-top:8px';
+
+    column.append(number,bar,label);
+    chart.append(column);
+  });
+
+  root.append(chart);
+}
   async function loadPopularCategories(){
   const root=$('popularCategories');
 
