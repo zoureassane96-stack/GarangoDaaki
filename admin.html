@@ -742,6 +742,16 @@ async function loadStats(){
   $('statReviews').textContent=data.reviews??0;
   $('statPendingReports').textContent=data.reportsPending??0;
 }
+  async function loadUserGrowth(){
+  const {data,error}=await db.rpc('admin_user_growth_stats');
+
+  if(error)throw error;
+
+  const stats=data&&data.length?data[0]:{};
+
+  $('statNewUsers30').textContent=stats.new_users_30_days??0;
+  $('statPreviousUsers30').textContent=stats.previous_30_days??0;
+}
   async function loadTopViewedListings(){
   const root=$('topViewedListings');
 
