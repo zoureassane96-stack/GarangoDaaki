@@ -4470,11 +4470,20 @@ if(sharedListingId){
   }
 } 
 }
-  /* RECHARGEMENT AUTOMATIQUE DES ANNONCES */
+  /* RECHARGEMENT AUTOMATIQUE SÉCURISÉ */
+let reconnectReloading=false;
+
 window.addEventListener('online',()=>{
-  if(typeof loadListings==='function'){
-    loadListings();
-  }
+  if(reconnectReloading)return;
+  if(typeof loadListings!=='function')return;
+
+  reconnectReloading=true;
+
+  loadListings().finally(()=>{
+    setTimeout(()=>{
+      reconnectReloading=false;
+    },3000);
+  });
 });
 function normalizeSearchText(value){
   return String(value ?? '')
