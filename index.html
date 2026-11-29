@@ -7461,7 +7461,11 @@ alert('Notifications activées avec succès !')
 }
 
 /* ACTUALISATION AUTOMATIQUE DU BADGE */
-setInterval(refreshUnreadCount,15000);
+setInterval(()=>{
+  if(!document.hidden){
+    refreshUnreadCount();
+  }
+},15000);
 window.addEventListener('focus',refreshUnreadCount);
 
 async function loadPublicBroadcast(){
