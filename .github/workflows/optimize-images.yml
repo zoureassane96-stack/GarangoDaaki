@@ -50,14 +50,14 @@ jobs:
               if path.exists():
                   with Image.open(path) as source:
                       image = source.convert("RGB")
-                      image.thumbnail((600, 450), Image.Resampling.LANCZOS)
+                      image.thumbnail((420, 265), Image.Resampling.LANCZOS)
                       image.save(path.with_suffix(".webp"), "WEBP", quality=78, method=6)
 
           logo = Path("logo-garangodaaki.png")
           if logo.exists():
               with Image.open(logo) as source:
                   image = source.convert("RGBA")
-                  image.thumbnail((900, 300), Image.Resampling.LANCZOS)
+                  image.thumbnail((600, 200), Image.Resampling.LANCZOS)
                   image.save("logo-garangodaaki.webp", "WEBP", quality=82, method=6)
           PY
 
