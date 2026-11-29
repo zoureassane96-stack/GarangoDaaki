@@ -4518,7 +4518,7 @@ const visibleListings = sortedListings.slice(
   window.listingsVisibleCount || 8
 );
 listingCount.textContent = `${visibleListings.length} annonce(s) affichée(s) sur ${shown}`;
-visibleListings.forEach(item=>{
+visibleListings.forEach((item,index)=>{
 const card=document.createElement('article');
 card.className='listing';
   const isFeaturedActive =
