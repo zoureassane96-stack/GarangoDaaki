@@ -724,6 +724,56 @@ async function loadStats(){
   $('statReviews').textContent=data.reviews??0;
   $('statPendingReports').textContent=data.reportsPending??0;
 }
+  async function loadTopViewedListings(){
+  const root=$('topViewedListings');
+
+  root.replaceChildren(
+    make('div','empty','Chargement des consultations…')
+  );
+
+  const {data,error}=await db
+    .from('listings')
+    .select('id,title,view_count')
+    .eq('status','published')
+    .order('view_count',{ascending:false})
+    .limit(5);
+
+  if(error)throw error;
+
+  root.replaceChildren();
+
+  if(!data||!data.length){
+    root.append(
+      make('div','empty','Aucune annonce publiée.')
+    );
+    return;
+  }
+
+  data.forEach((item,index)=>{
+    const row=make('div','');
+    row.style.cssText=
+      'display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e5ebe6';
+
+    const info=make('div','');
+    info.style.minWidth='0';
+
+    const title=make(
+      'strong','',
+      (index+1)+'. '+item.title
+    );
+    title.style.display='block';
+
+    const count=make(
+      'span','muted',
+      '👁️ '+(item.view_count||0)+' consultation(s)'
+    );
+
+    info.append(title,count);
+
+    row.append(info);
+    root.append(row);
+  });
+}
 async function setSellerVerification(userId,isVerified,button){
 
   const action=isVerified
