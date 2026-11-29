@@ -4435,7 +4435,8 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 async function loadListings(){
 const grid=document.getElementById('listingGrid');
-const hasPreviousListings=Array.isArray(allListings)&&allListings.length>0;
+const previousListings=Array.isArray(allListings)?allListings:[];
+const hasPreviousListings=previousListings.length>0;
 
 if(!hasPreviousListings){
   grid.innerHTML='<div class="empty" style="display:block;grid-column:1/-1">Chargement des annonces…</div>';
