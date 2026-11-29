@@ -4442,11 +4442,17 @@ if(!hasPreviousListings){
 }
 const {data,error}=await supabaseClient.from('listings').select('id,user_id,title,description,category,listing_type,price,negotiable,city,phone,status,created_at,is_featured,featured_until,product_type,stock_quantity,product_variants,availability_status,availability_confirmed_at').eq('status','published').eq('availability_status','available').order('created_at',{ascending:false});
 if(error){
-grid.innerHTML='';
-document.getElementById('empty').style.display='block';
-document.getElementById('empty').textContent='Impossible de charger les annonces pour le moment. Vérifiez la connexion puis actualisez.';
-console.error(error);
-return
+  console.error('Chargement des annonces :',error);
+
+  if(hasPreviousListings){
+    console.warn('Les annonces précédentes sont conservées.');
+    return;
+  }
+
+  grid.innerHTML='';
+  document.getElementById('empty').style.display='block';
+  document.getElementById('empty').textContent='Impossible de charger les annonces pour le moment. Vérifiez la connexion puis actualisez.';
+  return;
 }
 allListings=data||[];
   updateCategoryCounters();
