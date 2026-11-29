@@ -3815,6 +3815,35 @@ async function refreshUnreadCount(){
     unreadCountRefreshing=false;
   }
 }
+  /* SURVEILLANCE DE LA CONNEXION INTERNET */
+function updateConnectionStatus(){
+  const status=document.getElementById('connectionStatus');
+
+  if(!status)return;
+
+  if(!navigator.onLine){
+    status.textContent='⚠️ Connexion Internet interrompue';
+    status.style.background='#b42318';
+    status.hidden=false;
+  }else{
+    status.textContent='✓ Connexion Internet rétablie';
+    status.style.background='#08734d';
+    status.hidden=false;
+
+    setTimeout(()=>{
+      if(navigator.onLine){
+        status.hidden=true;
+      }
+    },3000);
+  }
+}
+
+window.addEventListener('offline',updateConnectionStatus);
+window.addEventListener('online',updateConnectionStatus);
+
+if(!navigator.onLine){
+  updateConnectionStatus();
+}
 function openModal(e){if(e)e.preventDefault();if(!currentUser){openAuth('login');setStatus('authStatus','Connectez-vous pour déposer une annonce.');return}resetPublishForm();modal.classList.add('open')}
 function closeModal(){modal.classList.remove('open');if(!editingListingId)resetPublishForm()}
 function closeAuth(){authModal.classList.remove('open')}
