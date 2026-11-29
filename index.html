@@ -3333,14 +3333,23 @@ async function loadSiteReviews(){
 .order('created_at',{ascending:false});
 
   if(error){
+  console.error('Chargement des avis :',error.message);
+
+  const hasDisplayedReviews =
+    container && container.querySelector('div');
+
+  if(!hasDisplayedReviews){
     stats.textContent = 'Avis momentanément indisponibles.';
-    console.error('Chargement des avis :',error.message);
 
     if(container){
-      container.textContent = 'Impossible de charger les avis.';
+      container.textContent = 'Impossible de charger les avis. Vérifiez votre connexion.';
     }
-    return;
+  }else{
+    console.warn('Les avis précédemment chargés sont conservés.');
   }
+
+  return;
+}
 
   const reviews = data || [];
   const count = reviews.length;
