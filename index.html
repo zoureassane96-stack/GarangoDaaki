@@ -4470,6 +4470,12 @@ if(sharedListingId){
   }
 } 
 }
+  /* RECHARGEMENT AUTOMATIQUE DES ANNONCES */
+window.addEventListener('online',()=>{
+  if(typeof loadListings==='function'){
+    loadListings();
+  }
+});
 function normalizeSearchText(value){
   return String(value ?? '')
     .normalize('NFD')
