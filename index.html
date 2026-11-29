@@ -4371,10 +4371,7 @@ async function loadFavorites(){favoriteIds.clear();if(currentUser){const {data,e
 
 async function toggleFavorite(id){if(!currentUser){openAuth('login');setStatus('authStatus','Connectez-vous pour enregistrer vos favoris.');return}if(favoriteIds.has(id)){const {error}=await supabaseClient.from('favorites').delete().eq('user_id',currentUser.id).eq('listing_id',id);if(error){alert('Impossible de retirer ce favori : '+error.message);return}favoriteIds.delete(id)}else{const {error}=await supabaseClient.from('favorites').insert({user_id:currentUser.id,listing_id:id});if(error){alert('Impossible d’ajouter ce favori : '+error.message);return}favoriteIds.add(id)}renderListings()}
 const backToTop=document.getElementById('backToTop');
-
-window.addEventListener('scroll',()=>{
-  backToTop.style.display=window.scrollY>400?'block':'none';
-});
+const readingProgress=document.getElementById('readingProgress');
 
 backToTop.addEventListener('click',()=>{
   window.scrollTo({
@@ -4382,13 +4379,15 @@ backToTop.addEventListener('click',()=>{
     behavior:'smooth'
   });
 });
-  const readingProgress=document.getElementById('readingProgress');
 
 window.addEventListener('scroll',()=>{
+  backToTop.style.display=window.scrollY>400?'block':'none';
+
   const scrollable=document.documentElement.scrollHeight-window.innerHeight;
   const progress=scrollable>0?(window.scrollY/scrollable)*100:0;
+
   readingProgress.style.width=progress+'%';
-});
+},{passive:true});
 async function loadListings(){
 const grid=document.getElementById('listingGrid');
 grid.innerHTML='<div class="empty" style="display:block;grid-column:1/-1">Chargement des annonces…</div>';
