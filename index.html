@@ -4950,7 +4950,31 @@ box.appendChild(contactBox);
   }
 }
 
-function showDetails(item){
+async function showDetails(item){
+    // Charger les informations du vendeur uniquement à l'ouverture
+  if(!item.seller && item.user_id){
+    try{
+      if(!window.gdSellerCache){
+        window.gdSellerCache={};
+      }
+
+      if(!Object.prototype.hasOwnProperty.call(window.gdSellerCache,item.user_id)){
+        const {data,error}=await supabaseClient.rpc(
+          'get_garangodaaki_seller',
+          {p_user_id:item.user_id}
+        );
+
+        window.gdSellerCache[item.user_id]=
+          !error && data?.length ? data[0] : null;
+      }
+
+      item.seller=window.gdSellerCache[item.user_id];
+
+    }catch(error){
+      console.error('Erreur chargement vendeur :',error);
+      item.seller=null;
+    }
+  }
     // Compter une seule consultation par annonce et par session
   if(!window.gdCountedViews){
     window.gdCountedViews=new Set();
