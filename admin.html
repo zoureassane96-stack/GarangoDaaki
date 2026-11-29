@@ -906,6 +906,46 @@ async function loadStats(){
     root.append(row);
   });
 }
+  async function loadActiveCities(){
+  const root=$('activeCities');
+
+  root.replaceChildren(
+    make('div','empty','Chargement des villes…')
+  );
+
+  const {data,error}=await db.rpc('admin_city_stats');
+
+  if(error)throw error;
+
+  root.replaceChildren();
+
+  if(!data||!data.length){
+    root.append(
+      make('div','empty','Aucune ville avec des annonces publiées.')
+    );
+    return;
+  }
+
+  data.forEach((item,index)=>{
+    const row=make('div','');
+
+    row.style.cssText=
+      'display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e5ebe6';
+
+    const city=make(
+      'strong','',
+      (index+1)+'. '+item.city
+    );
+
+    const count=make(
+      'span','muted',
+      item.total+' annonce(s)'
+    );
+
+    row.append(city,count);
+    root.append(row);
+  });
+}
 async function setSellerVerification(userId,isVerified,button){
 
   const action=isVerified
