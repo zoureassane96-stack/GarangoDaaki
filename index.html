@@ -3218,6 +3218,7 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,favoriteIds=new Set(),allListings=[],authMode='login',editingListingId=null;
 let existingPhotoEdits=[];
 let unreadCount=0;
+let unreadCountRefreshing=false;
 function updateCategoryCounters(){
   const aliases = {
     'Mode et accessoires': ['Mode'],
