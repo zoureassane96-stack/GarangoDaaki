@@ -4614,6 +4614,11 @@ image.loading = index < 2 ? 'eager' : 'lazy';
 image.fetchPriority = index < 2 ? 'high' : 'low';
 image.decoding = 'async';
 
+image.onerror=()=>{
+  image.onerror=null;
+  image.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80';
+};
+
 image.src=img;
 image.style.cursor='pointer';
 card.querySelector('h3').textContent=item.title;
