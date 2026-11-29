@@ -4738,7 +4738,12 @@ function updateGallery(){
   const image=document.getElementById('largePhoto');
   image.decoding='async';
   image.loading='eager';
-  image.src=galleryPhotos[galleryIndex];
+  image.onerror=()=>{
+  image.onerror=null;
+  image.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80';
+};
+
+image.src=galleryPhotos[galleryIndex];
 
   document.getElementById('photoCounter').textContent=
     (galleryIndex+1)+' / '+galleryPhotos.length;
