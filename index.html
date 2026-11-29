@@ -4410,9 +4410,7 @@ return [id,!error&&data?.length?data[0]:null]
 const sellersById=Object.fromEntries(sellerResults);
 
 
-allListings.forEach(x=>{
-  x.seller=sellersById[x.user_id]||null;
-});
+
 const ids=allListings.map(x=>x.id);
 const {data:imgs,error:imgErr}=await supabaseClient.from('listing_images').select('listing_id,image_url,position').in('listing_id',ids).order('position',{ascending:true});
 if(!imgErr){
