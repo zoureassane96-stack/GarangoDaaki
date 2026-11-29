@@ -4809,6 +4809,8 @@ async function openSellerProfile(userId){
     const avatar = document.createElement('img');
 
 avatar.alt = 'Photo du vendeur';
+    avatar.loading = 'lazy';
+avatar.decoding = 'async';
 avatar.style.cssText = `
   width:90px;
   height:90px;
