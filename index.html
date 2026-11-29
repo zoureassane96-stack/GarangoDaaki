@@ -3773,33 +3773,41 @@ function setStatus(id,msg,isError=false){const el=document.getElementById(id);el
 
 /* COMPTEUR DES MESSAGES NON LUS */
 async function refreshUnreadCount(){
-  const desktop=document.getElementById('desktopUnreadBadge');
-  const mobile=document.getElementById('mobileUnreadBadge');
+  if(unreadCountRefreshing)return;
 
-  if(!currentUser){
-    unreadCount=0;
-  }else{
-    const {count,error}=await supabaseClient
-      .from('messages')
-      .select('id',{count:'exact',head:true})
-      .eq('receiver_id',currentUser.id)
-      .eq('is_read',false);
+  unreadCountRefreshing=true;
 
-    if(error){
-      console.warn('Compteur de messages :',error.message);
-      return;
+  try{
+    const desktop=document.getElementById('desktopUnreadBadge');
+    const mobile=document.getElementById('mobileUnreadBadge');
+
+    if(!currentUser){
+      unreadCount=0;
+    }else{
+      const {count,error}=await supabaseClient
+        .from('messages')
+        .select('id',{count:'exact',head:true})
+        .eq('receiver_id',currentUser.id)
+        .eq('is_read',false);
+
+      if(error){
+        console.warn('Compteur de messages :',error.message);
+        return;
+      }
+
+      unreadCount=count||0;
     }
 
-    unreadCount=count||0;
+    [desktop,mobile].forEach(badge=>{
+      if(!badge)return;
+      badge.textContent=unreadCount>99?'99+':unreadCount;
+      badge.hidden=unreadCount===0;
+    });
+
+  }finally{
+    unreadCountRefreshing=false;
   }
-
-  [desktop,mobile].forEach(badge=>{
-    if(!badge)return;
-    badge.textContent=unreadCount>99?'99+':unreadCount;
-    badge.hidden=unreadCount===0;
-  });
 }
-
 function openModal(e){if(e)e.preventDefault();if(!currentUser){openAuth('login');setStatus('authStatus','Connectez-vous pour déposer une annonce.');return}resetPublishForm();modal.classList.add('open')}
 function closeModal(){modal.classList.remove('open');if(!editingListingId)resetPublishForm()}
 function closeAuth(){authModal.classList.remove('open')}
