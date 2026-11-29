@@ -4609,6 +4609,11 @@ if(item.listing_type === 'product' && item.product_type === 'variants'){
   ? '<a class="contactBtn" target="_blank" rel="noopener">Contacter</a>'
   : '<span class="contact-placeholder" aria-hidden="true"></span>'}</div></div>`;
 const image=card.querySelector('img.mainphoto');
+
+image.loading = index < 2 ? 'eager' : 'lazy';
+image.fetchPriority = index < 2 ? 'high' : 'low';
+image.decoding = 'async';
+
 image.src=img;
 image.style.cursor='pointer';
 card.querySelector('h3').textContent=item.title;
