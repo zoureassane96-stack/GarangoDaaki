@@ -4934,6 +4934,12 @@ box.appendChild(contactBox);
         const img = document.createElement('img');
         img.loading = 'lazy';
 img.decoding = 'async';
+
+img.onerror=()=>{
+  img.onerror=null;
+  img.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80';
+};
+
 img.src = item.images[0];
         img.alt = item.title || 'Photo de l’annonce';
         img.style.cssText = 'width:100%;max-height:190px;object-fit:cover;border-radius:9px';
