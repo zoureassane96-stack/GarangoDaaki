@@ -1,0 +1,74 @@
+name: Optimize marketplace images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/optimize-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Pillow
+        run: python -m pip install Pillow
+
+      - name: Convert images to optimized WebP
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+
+          names = [
+              "agriculture-materiel.jpg",
+              "alimentation-boissons.jpg",
+              "beaute-bien-etre.jpg",
+              "construction-materiaux-sans-marque.jpg",
+              "electricite-energie.jpg",
+              "elevage-animaux.jpg",
+              "immobilier-terrains.jpg",
+              "maison-electromenager.jpg",
+              "mode-accessoires.jpg",
+              "services-professionnels.jpg",
+              "sports-loisirs-enfants.jpg",
+              "telephones-electronique.jpg",
+              "vehicules-pieces.jpg",
+          ]
+
+          for name in names:
+              path = Path(name)
+              if path.exists():
+                  with Image.open(path) as source:
+                      image = source.convert("RGB")
+                      image.thumbnail((600, 450), Image.Resampling.LANCZOS)
+                      image.save(path.with_suffix(".webp"), "WEBP", quality=78, method=6)
+
+          logo = Path("logo-garangodaaki.png")
+          if logo.exists():
+              with Image.open(logo) as source:
+                  image = source.convert("RGBA")
+                  image.thumbnail((900, 300), Image.Resampling.LANCZOS)
+                  image.save("logo-garangodaaki.webp", "WEBP", quality=82, method=6)
+          PY
+
+      - name: Commit optimized copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add '*.webp'
+          if git diff --cached --quiet; then
+            echo "No optimized images generated."
+            exit 0
+          fi
+          git commit -m "Add optimized WebP image copies"
+          git push origin main
