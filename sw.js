@@ -41,7 +41,7 @@ self.addEventListener('push', e => {
       data.title || 'GarangoDaaki',
       {
         body: data.body || 'Vous avez reçu un nouveau message.',
-        icon: './afrikora-192.png',
+        icon: './icon-192.png',
         data: { url: data.url || './' }
       }
     )
