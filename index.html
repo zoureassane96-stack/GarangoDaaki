@@ -4730,7 +4730,15 @@ loadMoreBtn.onclick = ()=>{
 };
   }
 function showPhoto(photos){galleryPhotos=(Array.isArray(photos)?photos:[photos]).filter(Boolean);if(!galleryPhotos.length)return;galleryIndex=0;updateGallery();photoModal.classList.add('open')}
-function updateGallery(){document.getElementById('largePhoto').src=galleryPhotos[galleryIndex];document.getElementById('photoCounter').textContent=(galleryIndex+1)+' / '+galleryPhotos.length}
+function updateGallery(){
+  const image=document.getElementById('largePhoto');
+  image.decoding='async';
+  image.loading='eager';
+  image.src=galleryPhotos[galleryIndex];
+
+  document.getElementById('photoCounter').textContent=
+    (galleryIndex+1)+' / '+galleryPhotos.length;
+}
 function changePhoto(direction){if(!galleryPhotos.length)return;galleryIndex=(galleryIndex+direction+galleryPhotos.length)%galleryPhotos.length;updateGallery()}
 document.getElementById('largePhoto').addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
 document.getElementById('largePhoto').addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-touchStartX;if(Math.abs(d)>45)changePhoto(d<0?1:-1)},{passive:true});
