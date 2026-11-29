@@ -5771,12 +5771,11 @@ preview.appendChild(img)
 }
 });
 async function optimizeListingPhoto(file){
-  if(file.type === 'image/png') return file;
-
   try{
     const bitmap = await createImageBitmap(file);
 
-    const maxSize = 1600;
+    const maxSize = 1000;
+
     const ratio = Math.min(
       1,
       maxSize / Math.max(bitmap.width, bitmap.height)
@@ -5787,16 +5786,25 @@ async function optimizeListingPhoto(file){
     canvas.height = Math.round(bitmap.height * ratio);
 
     const ctx = canvas.getContext('2d');
-    if(!ctx) return file;
+
+    if(!ctx){
+      bitmap.close();
+      return file;
+    }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
 
     ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
     bitmap.close();
 
     const blob = await new Promise(resolve=>{
-      canvas.toBlob(resolve,'image/jpeg',0.82);
+      canvas.toBlob(resolve,'image/jpeg',0.75);
     });
 
-    if(!blob || blob.size >= file.size) return file;
+    if(!blob || blob.size >= file.size){
+      return file;
+    }
 
     return new File(
       [blob],
