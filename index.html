@@ -3803,8 +3803,9 @@ async function refreshUnreadCount(){
       const {count,error}=await supabaseClient
         .from('messages')
         .select('id',{count:'exact',head:true})
-        .eq('receiver_id',currentUser.id)
-        .eq('is_read',false);
+       .eq('receiver_id',currentUser.id)
+.eq('is_read',false)
+.not('listing_id','is',null);
 
       if(error){
         console.warn('Compteur de messages :',error.message);
