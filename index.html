@@ -2581,10 +2581,13 @@ padding:10px 0;
 <body>
  <div id="readingProgress"></div> 
 <header class="top"><div class="wrap topin"><a class="brand" href="#" aria-label="GarangoDaaki accueil"><img
+<img
   src="logo-garangodaaki.png"
   alt="GarangoDaaki — Toutes les opportunités du Centre-Est"
   class="brand-logo"
-></a><div class="place">📍 Centre-Est<br><small>Burkina Faso</small></div><div class="actions">
+  fetchpriority="high"
+  decoding="async"
+>  </a><div class="place">📍 Centre-Est<br><small>Burkina Faso</small></div><div class="actions">
 <button class="btn btn-outline" onclick="openAuth('login')">Connexion</button>
 <button class="btn btn-orange" onclick="openAuth('signup')">Inscription</button>
 
