@@ -7466,7 +7466,11 @@ setInterval(()=>{
     refreshUnreadCount();
   }
 },15000);
-window.addEventListener('focus',refreshUnreadCount);
+window.addEventListener('focus',()=>{
+  if(!document.hidden){
+    refreshUnreadCount();
+  }
+});
 
 async function loadPublicBroadcast(){
   const section=document.getElementById('publicBroadcast');
