@@ -4402,13 +4402,6 @@ return
 allListings=data||[];
   updateCategoryCounters();
 if(allListings.length){
-const sellerIds=[...new Set(allListings.map(x=>x.user_id).filter(Boolean))];
-const sellerResults=await Promise.all(sellerIds.map(async id=>{
-const {data,error}=await supabaseClient.rpc('get_garangodaaki_seller',{p_user_id:id});
-return [id,!error&&data?.length?data[0]:null]
-}));
-const sellersById=Object.fromEntries(sellerResults);
-
 
 
 const ids=allListings.map(x=>x.id);
