@@ -4466,8 +4466,22 @@ if(!imgErr){
 const byId={};
 (imgs||[]).forEach(im=>(byId[im.listing_id]??=[]).push(im.image_url));
 allListings.forEach(x=>x.images=byId[x.id]||[])
-}else allListings.forEach(x=>x.images=[])
+}else{
+  const previousImages={};
+
+  previousListings.forEach(item=>{
+    if(item.images?.length){
+      previousImages[item.id]=item.images;
+    }
+  });
+
+  allListings.forEach(item=>{
+    item.images=previousImages[item.id]||[];
+  });
+
+  console.warn('Photos précédentes conservées après une erreur de chargement.');
 }
+
 renderListings()
  const sharedListingId=new URLSearchParams(window.location.search).get('annonce');
 
