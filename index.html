@@ -4197,6 +4197,23 @@ document.getElementById('photoHint').textContent=
 [modal,authModal,profileModal,photoModal,detailsModal,messageModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 
 function openAuth(mode='login'){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'Créer un compte':'Connexion';document.getElementById('authIntro').textContent=signup?'Créez votre compte pour publier et gérer vos annonces.':'Connectez-vous à votre compte GarangoDaaki.';document.getElementById('authSubmit').textContent=signup?'Créer mon compte':'Se connecter';['nameField','phoneField','authCityField'].forEach(id=>document.getElementById(id).style.display=signup?'flex':'none');document.getElementById('authName').required=signup;document.getElementById('authPhone').required=false;document.getElementById('authCity').required=false;document.getElementById('authPassword').autocomplete=signup?'new-password':'current-password';document.getElementById('authSwitch').innerHTML=signup?'Vous avez déjà un compte ? <a href="#" onclick="openAuth(\'login\');return false">Se connecter</a>':'Pas encore de compte ? <a href="#" onclick="openAuth(\'signup\');return false">Créer un compte</a>';setStatus('authStatus','');authModal.classList.add('open')}
+  async function signInWithGoogle(){
+  const button = document.querySelector('#authModal button[onclick="signInWithGoogle()"]');
+  button.disabled = true;
+  setStatus('authStatus','Connexion avec Google en cours...');
+  try {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: 'https://garangodaaki.vercel.app'
+      }
+    });
+    if (error) throw error;
+  } catch(error) {
+    setStatus('authStatus', error.message || 'Connexion Google impossible.');
+    button.disabled = false;
+  }
+}
 
 async function updateAccountButtons(){
 
