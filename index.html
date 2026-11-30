@@ -3176,7 +3176,15 @@ Administration
 <div class="field full" id="authCityField" style="display:none"><label for="authCity">Ville / localité</label><input id="authCity" placeholder="Garango"></div>
 <div class="field full"><label for="authEmail">Adresse e-mail *</label><input id="authEmail" type="email" required autocomplete="email"></div>
 <div class="field full"><label for="authPassword">Mot de passe *</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div>
-<div class="field full"><button class="btn btn-green" id="authSubmit" type="submit">Se connecter</button><div class="statusline" id="authStatus" role="status"></div><p class="authnote" id="authSwitch"></p></div>
+<div class="field full">
+  <button class="btn btn-green" id="authSubmit" type="submit">Se connecter</button>
+  <div class="statusline" id="authStatus" role="status"></div>
+  <p class="authnote" id="authSwitch"></p>
+  <div style="text-align:center;margin:12px 0;color:#718078;font-size:13px">— ou —</div>
+  <button type="button" onclick="signInWithGoogle()" style="width:100%;padding:13px;border:1px solid #d8e2dc;border-radius:10px;background:#fff;color:#26352d;font-weight:700;cursor:pointer">
+    🌐 Continuer avec Google
+  </button>
+</div>
 </div></form></div></div>
 
 <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="dialog"><div class="dialoghead"><h2 id="profileTitle">Mon espace</h2><button class="close" onclick="closeProfile()" aria-label="Fermer">×</button></div><div id="profileContent"></div><button class="btn btn-green" type="button" onclick="activateNotifications()" style="margin-top:15px">Activer les notifications</button></div></div>
