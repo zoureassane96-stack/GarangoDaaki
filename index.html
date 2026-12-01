@@ -3242,7 +3242,28 @@ Administration
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="dialoghead"><h2 id="authTitle">Connexion</h2><button class="close" onclick="closeAuth()" aria-label="Fermer">×</button></div><p class="authnote" id="authIntro">Connectez-vous à votre compte GarangoDaaki.</p><form id="authForm"><div class="formgrid">
 <div class="field full" id="nameField" style="display:none"><label for="authName">Nom complet</label><input id="authName" autocomplete="name" maxlength="100"></div>
 <div class="field full" id="phoneField" style="display:none"><label for="authPhone">Téléphone</label><input id="authPhone" type="tel" placeholder="+226 …"></div>
-<div class="field full" id="authCityField" style="display:none"><label for="authCity">Ville / localité</label><input id="authCity" placeholder="Garango"></div>
+<div class="field full" id="authCityField" style="display:none">
+  <label for="authCity">📍 Ville / localité</label>
+  <input id="authCity" list="garangoCities" placeholder="Saisissez votre ville ou village" autocomplete="off">
+  <datalist id="garangoCities">
+    <option value="Garango">
+    <option value="Tenkodogo">
+    <option value="Bittou">
+    <option value="Bagré">
+    <option value="Béguédo">
+    <option value="Bané">
+    <option value="Koupéla">
+    <option value="Pouytenga">
+    <option value="Zabré">
+    <option value="Zorgho">
+    <option value="Manga">
+    <option value="Gomboussougou">
+    <option value="Kando">
+    <option value="Komtoèga">
+    <option value="Yargatenga">
+    <option value="Sangha">
+  </datalist>
+</div>
 <div class="field full"><label for="authEmail">Adresse e-mail *</label><input id="authEmail" type="email" required autocomplete="email"></div>
 <div class="field full"><label for="authPassword">Mot de passe *</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div>
 <div class="field full">
