@@ -123,11 +123,11 @@ export default async function handler(req, res) {
     const jsonLd = JSON.stringify(schema)
       .replace(/</g, '\\u003c');
 
-    return res
-      .status(200)
-      .setHeader('Content-Type', 'text/html; charset=utf-8')
-      .setHeader('X-Robots-Tag', 'index, follow')
-      .send(`<!DOCTYPE html>
+        res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('X-Robots-Tag', 'index, follow');
+
+    return res.send(`<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
