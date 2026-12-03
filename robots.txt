@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://garangodaaki.vercel.app/api/sitemap
+Disallow: /
