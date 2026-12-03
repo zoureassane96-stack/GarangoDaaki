@@ -1,0 +1,80 @@
+
+import {
+  getSupabaseConfig,
+  supabaseHeaders,
+  escapeXml,
+  textResponse
+} from '../_shared/supabase.js';
+
+export async function onRequestGet({ request, env }) {
+  try {
+    const config = getSupabaseConfig(env);
+
+    if (!config) {
+      return textResponse('Configuration serveur manquante', 500);
+    }
+
+    const siteUrl = new URL(request.url).origin;
+    const listings = [];
+    const pageSize = 1000;
+
+    for (let offset = 0; ; offset += pageSize) {
+      const params = new URLSearchParams({
+        select: 'id,created_at',
+        status: 'eq.published',
+        availability_status: 'eq.available',
+        order: 'created_at.desc',
+        limit: String(pageSize),
+        offset: String(offset)
+      });
+
+      const response = await fetch(
+        `${config.url}/rest/v1/listings?${params}`,
+        {
+          headers: supabaseHeaders(config.key)
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Erreur lors de la récupération des annonces');
+      }
+
+      const rows = await response.json();
+      listings.push(...rows);
+
+      if (rows.length < pageSize) {
+        break;
+      }
+    }
+
+    const urls = [
+      `<url><loc>${escapeXml(siteUrl + '/')}</loc></url>`,
+      ...listings.map(listing => {
+        const loc = `${siteUrl}/api/annonce?id=${encodeURIComponent(listing.id)}`;
+        const lastmod = listing.created_at
+          ? `<lastmod>${escapeXml(new Date(listing.created_at).toISOString())}</lastmod>`
+          : '';
+
+        return `<url><loc>${escapeXml(loc)}</loc>${lastmod}</url>`;
+      })
+    ];
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>`;
+
+    return new Response(xml, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Content-Type-Options': 'nosniff'
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    return textResponse('Impossible de générer le sitemap', 500);
+  }
+}
