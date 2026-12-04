@@ -2790,6 +2790,71 @@ padding:10px 0;
     font-weight:850;
   }
 }
+ /* ===== ACCUEIL PLUS COMPACT SUR MOBILE ===== */
+@media(max-width:600px){
+
+  .hero{
+    min-height:0;
+    align-items:flex-start;
+    padding:19px 14px;
+    margin-top:8px;
+  }
+
+  .hero h1{
+    font-size:clamp(26px,6.5vw,32px);
+    line-height:1.12;
+    margin-bottom:9px;
+  }
+
+  .hero p{
+    font-size:14px;
+    line-height:1.4;
+    margin-bottom:13px;
+  }
+
+  .hero .search{
+    gap:7px;
+    padding:8px;
+  }
+
+  .hero .searchbox{
+    min-height:45px;
+  }
+
+  .hero .searchbox input{
+    padding:9px;
+    font-size:14px;
+  }
+
+  .hero .search button{
+    min-height:45px;
+    padding:9px;
+  }
+
+  .hero #cityFilter{
+    min-height:45px;
+    padding:9px 10px;
+  }
+
+  .hero .price-filters{
+    margin-top:9px;
+    padding:9px;
+    gap:8px;
+  }
+
+  .hero .price-filters input,
+  .hero #sortListings{
+    min-height:48px;
+    padding:9px 11px;
+    font-size:14px;
+  }
+
+  .hero #resetFiltersBtn{
+    min-height:46px;
+    padding:10px;
+    font-size:14px;
+  }
+} 
 </style>
 
 </head>
