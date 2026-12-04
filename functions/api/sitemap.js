@@ -6,6 +6,19 @@ import {
   textResponse
 } from '../_shared/supabase.js';
 
+function slugifyListing(listing) {
+  return [listing.title, listing.city]
+    .filter(Boolean)
+    .join('-')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/g, '') || 'annonce';
+}
+
 export async function onRequestGet({ request, env }) {
   try {
     const config = getSupabaseConfig(env);
@@ -20,7 +33,7 @@ export async function onRequestGet({ request, env }) {
 
     for (let offset = 0; ; offset += pageSize) {
       const params = new URLSearchParams({
-        select: 'id,created_at',
+        select: 'id,title,city,created_at',
         status: 'eq.published',
         availability_status: 'eq.available',
         order: 'created_at.desc',
@@ -50,7 +63,8 @@ export async function onRequestGet({ request, env }) {
     const urls = [
       `<url><loc>${escapeXml(siteUrl + '/')}</loc></url>`,
       ...listings.map(listing => {
-        const loc = `${siteUrl}/api/annonce?id=${encodeURIComponent(listing.id)}`;
+        const slug = slugifyListing(listing);
+        const loc = `${siteUrl}/annonce/${slug}-${listing.id}`;
         const lastmod = listing.created_at
           ? `<lastmod>${escapeXml(new Date(listing.created_at).toISOString())}</lastmod>`
           : '';
