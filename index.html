@@ -5171,6 +5171,20 @@ function normalizeSearchText(value){
     .toLowerCase()
     .trim();
 }
+  function getListingPublicUrl(item){
+  const slug = [item.title, item.city]
+    .filter(Boolean)
+    .join('-')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/g, '') || 'annonce';
+
+  return window.location.origin + '/annonce/' + slug + '-' + item.id;
+}
 function renderListings(){
 const grid=document.getElementById('listingGrid');
   let listingCount=document.getElementById('listingCount');
