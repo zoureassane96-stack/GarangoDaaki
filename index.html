@@ -2683,6 +2683,47 @@ padding:10px 0;
   background: #984500 !important;
   color: #ffffff !important;
 }
+  /* ===== BANNIÈRE DE PUBLICATION MOBILE PREMIUM ===== */
+@media(max-width:600px){
+  .publishband{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:16px;
+    margin:24px 0 28px;
+    padding:24px 18px 20px;
+    border-radius:18px;
+    background:linear-gradient(145deg,#064b35,#08734d);
+    box-shadow:0 12px 28px rgba(6,75,53,.16);
+  }
+
+  .publishband h2{
+    font-size:clamp(23px,6vw,29px);
+    line-height:1.18;
+    letter-spacing:-.5px;
+    margin:0 0 10px;
+  }
+
+  .publishband p{
+    font-size:14px;
+    line-height:1.55;
+    color:#e0f2e8;
+  }
+
+  .publishband .btn{
+    width:100%;
+    min-height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    white-space:normal;
+    margin:0;
+    padding:13px 14px;
+    font-size:15px;
+    border-radius:13px;
+    box-shadow:0 5px 12px #032d1f35;
+  }
+}
 </style>
 
 </head>
