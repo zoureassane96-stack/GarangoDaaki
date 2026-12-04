@@ -2876,6 +2876,64 @@ padding:10px 0;
     grid-column:1 / -1;
   }
 }
+ /* ===== BANDEAU MOBILE ULTRA COMPACT ===== */
+@media(max-width:600px){
+
+  .hero{
+    min-height:0;
+    padding:14px 12px;
+    border-radius:15px;
+  }
+
+  .hero h1{
+    font-size:clamp(23px,6vw,28px);
+    line-height:1.08;
+    margin-bottom:7px;
+    letter-spacing:-.5px;
+  }
+
+  .hero p{
+    font-size:13px;
+    line-height:1.35;
+    margin-bottom:10px;
+  }
+
+  .hero .search{
+    padding:7px;
+    gap:6px;
+    border-radius:12px;
+  }
+
+  .hero .searchbox,
+  .hero #cityFilter,
+  .hero .search button{
+    min-height:41px;
+  }
+
+  .hero .searchbox input{
+    font-size:13px;
+  }
+
+  .hero .price-filters{
+    margin-top:7px;
+    padding:7px;
+    gap:6px;
+    border-radius:12px;
+  }
+
+  .hero .price-filters input,
+  .hero #sortListings{
+    min-height:41px;
+    padding:7px;
+    font-size:12px;
+  }
+
+  .hero #resetFiltersBtn{
+    min-height:40px;
+    padding:8px;
+    font-size:13px;
+  }
+} 
 </style>
 
 </head>
