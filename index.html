@@ -3100,6 +3100,11 @@ padding:10px 0;
     flex:none;
   }
 }
+  /* ACCESSIBILITÉ : REPÈRE DE FOCUS AU CLAVIER */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #08734d !important;
+  outline-offset:3px;
+}
 </style>
 
 </head>
