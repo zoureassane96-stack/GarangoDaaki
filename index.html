@@ -3129,6 +3129,16 @@ padding:10px 0;
     border-radius:11px;
   }
 }
+  /* ===== ÉVITER LE DÉBORDEMENT DES TITRES D'ANNONCES ===== */
+#listingGrid .listing,
+#listingGrid .listingbody{
+  min-width:0;
+}
+
+#listingGrid .listing h3{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
 </style>
 
 </head>
