@@ -2855,6 +2855,27 @@ padding:10px 0;
     font-size:14px;
   }
 } 
+  /* ===== PRIX CÔTE À CÔTE SUR MOBILE ===== */
+@media(max-width:600px){
+  .hero .price-filters{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:8px;
+    row-gap:8px;
+  }
+
+  .hero .price-filters input{
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    padding:9px 8px;
+    font-size:13px;
+  }
+
+  .hero .price-filters #sortListings,
+  .hero .price-filters #resetFiltersBtn{
+    grid-column:1 / -1;
+  }
+}
 </style>
 
 </head>
