@@ -2724,6 +2724,72 @@ padding:10px 0;
     box-shadow:0 5px 12px #032d1f35;
   }
 }
+  /* ===== ACCUEIL MOBILE PLUS LISIBLE ===== */
+@media(max-width:600px){
+
+  .hero{
+    min-height:350px;
+    padding:25px 16px;
+    border-radius:17px;
+    background-image:
+      linear-gradient(110deg,rgba(3,48,35,.96),rgba(3,48,35,.72)),
+      url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85');
+    background-position:center;
+    background-size:cover;
+  }
+
+  .hero-content{
+    width:100%;
+    max-width:100%;
+  }
+
+  .hero h1{
+    font-size:clamp(29px,7.5vw,38px);
+    line-height:1.12;
+    letter-spacing:-.7px;
+    margin-bottom:13px;
+  }
+
+  .hero p{
+    font-size:15px;
+    line-height:1.5;
+    margin-bottom:18px;
+  }
+
+  .hero .search{
+    gap:9px;
+    padding:10px;
+    border-radius:15px;
+    background:#fff;
+    box-shadow:0 8px 22px rgba(0,0,0,.18);
+  }
+
+  .hero .searchbox{
+    min-height:47px;
+    border:1px solid #dce8e0;
+    border-radius:10px;
+    background:#f8fbf9;
+  }
+
+  .hero .searchbox input{
+    font-size:14px;
+  }
+
+  .hero .search select{
+    min-height:46px;
+    border:1px solid #dce8e0;
+    border-radius:10px;
+    background:#f8fbf9;
+    font-size:14px;
+  }
+
+  .hero .search button{
+    min-height:48px;
+    border-radius:11px;
+    font-size:15px;
+    font-weight:850;
+  }
+}
 </style>
 
 </head>
