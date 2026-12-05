@@ -5425,7 +5425,7 @@ card.querySelector('.galleryBtn').addEventListener('click',()=>item.images?.leng
     url:shareUrl
   };
 card.querySelector('.copyLinkBtn').addEventListener('click',async()=>{
-  const shareUrl=window.location.origin+'/api/share?id='+encodeURIComponent(item.id);
+  const shareUrl=getListingPublicUrl(item);
 
   try{
     await navigator.clipboard.writeText(shareUrl);
