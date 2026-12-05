@@ -8138,17 +8138,20 @@ document.getElementById('messageForm').addEventListener('submit',async e=>{
 
     if(error)throw error;
 
-    if(file){
-      const extension=file.type==='image/png'
+        if(file){
+      status.textContent='Optimisation de la photo…';
+      const optimizedFile=await optimizeListingPhoto(file);
+      const extension=optimizedFile.type==='image/png'
         ?'png'
-        :file.type==='image/webp'?'webp':'jpg';
+        :optimizedFile.type==='image/webp'?'webp':'jpg';
 
       const path=data.id+'/'+currentUser.id+'/'+crypto.randomUUID()+'.'+extension;
 
+      status.textContent='Envoi de la photo optimisée…';
       const {error:uploadError}=await supabaseClient
         .storage.from('chat-photos')
-        .upload(path,file,{
-          contentType:file.type,
+        .upload(path,optimizedFile,{
+          contentType:optimizedFile.type,
           upsert:false
         });
 
