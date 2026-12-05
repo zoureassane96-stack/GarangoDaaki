@@ -6159,8 +6159,7 @@ sellerProfileBtn.addEventListener('click',()=>{
 // Partager l'annonce depuis les détails
 document.getElementById('detailShareBtn')
   .addEventListener('click', async()=>{
-    const shareUrl = window.location.origin +
-      '/api/share?id=' + encodeURIComponent(item.id);
+    const shareUrl = getListingPublicUrl(item);
 
     const shareData = {
       title: item.title,
@@ -6186,8 +6185,7 @@ document.getElementById('detailShareBtn')
 // Copier le lien depuis les détails
 document.getElementById('detailCopyBtn')
   .addEventListener('click', async()=>{
-    const shareUrl = window.location.origin +
-      '/api/share?id=' + encodeURIComponent(item.id);
+    const shareUrl = getListingPublicUrl(item);
 
     try{
       await navigator.clipboard.writeText(shareUrl);
