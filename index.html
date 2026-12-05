@@ -6927,13 +6927,16 @@ let newPath=null;
 let profileSaved=false;
 
 try{
-const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+photoStatus.textContent='Optimisation de votre photo…';
+const optimizedFile=await optimizeListingPhoto(file);
+const ext=optimizedFile.type==='image/png'?'png':optimizedFile.type==='image/webp'?'webp':'jpg';
 newPath=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
 
+photoStatus.textContent='Envoi de votre photo optimisée…';
 const {error:uploadError}=await supabaseClient.storage
 .from('seller-avatars')
-.upload(newPath,file,{
-contentType:file.type,
+.upload(newPath,optimizedFile,{
+contentType:optimizedFile.type,
 upsert:false
 });
 
