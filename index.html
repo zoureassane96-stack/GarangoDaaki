@@ -5208,7 +5208,7 @@ allListings.forEach(x=>x.images=byId[x.id]||[])
 }
 
 renderListings()
- const sharedListingId=new URLSearchParams(window.location.search).get('annonce');
+  const sharedListingId=new URLSearchParams(window.location.search).get('annonce');
 
 if(sharedListingId){
   const sharedListing=allListings.find(
@@ -5218,7 +5218,13 @@ if(sharedListingId){
   if(sharedListing){
     showDetails(sharedListing);
   }
-} 
+}
+
+const sharedSellerId=new URLSearchParams(window.location.search).get('vendeur');
+
+if(sharedSellerId){
+  openSellerProfile(sharedSellerId);
+}
 }
   /* RECHARGEMENT AUTOMATIQUE SÉCURISÉ */
 let reconnectReloading=false;
