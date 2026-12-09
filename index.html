@@ -7761,7 +7761,11 @@ photoCountText.textContent=photoCount>0
 
 photoCountText.style.cssText='font-size:11px;color:#08734d;font-weight:800';
 
-info.append(titleText,priceText,cityText,photoCountText);
+const viewsText=document.createElement('span');
+viewsText.textContent='👁️ '+Number(item.view_count||0)+' vue(s)';
+viewsText.style.cssText='font-size:12px;color:#52665b;font-weight:800';
+
+info.append(titleText,priceText,cityText,photoCountText,viewsText);
 
 titleArea.append(thumb,info);
 
