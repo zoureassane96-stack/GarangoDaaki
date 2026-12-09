@@ -225,9 +225,19 @@ footer{text-align:center;padding:24px;color:#64756b;font-size:13px}
     ${verified}
     <p>📍 ${escapeHtml(sellerCity)}</p>
     <p class="count">${listings.length} annonce(s) publiée(s)</p>
-    <a class="button" href="/?vendeur=${encodeURIComponent(sellerId)}">
-      Voir le profil sur GarangoDaaki
-    </a>
+    
+<a class="button" href="/?vendeur=${encodeURIComponent(sellerId)}">
+  Voir le profil sur GarangoDaaki
+</a>
+
+<a class="button"
+   href="https://wa.me/?text=${encodeURIComponent('Découvrez ma boutique sur GarangoDaaki : ' + pageUrl)}"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="background:#168b4c;margin-left:6px">
+  📲 Partager cette boutique sur WhatsApp
+</a>
+
   </section>
   <h2>Les annonces de cette boutique</h2>
   <section class="listings">
