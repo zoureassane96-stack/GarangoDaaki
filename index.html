@@ -6485,6 +6485,34 @@ document.getElementById('searchInput').addEventListener('input',()=>renderListin
 });
 document.getElementById('cityFilter').addEventListener('change',()=>renderListings());
 document.querySelectorAll('.cat').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.cat').forEach(x=>x.style.outline='');el.style.outline='3px solid #f58216';filterListings(el.dataset.cat)}));
+  
+document.getElementById('cameraPhotoInput').addEventListener('change',e=>{
+  const cameraFiles=[...e.target.files];
+  if(!cameraFiles.length)return;
+
+  const photosInput=document.getElementById('photos');
+  const transfer=new DataTransfer();
+
+  for(const file of photosInput.files){
+    transfer.items.add(file);
+  }
+
+  for(const file of cameraFiles){
+    transfer.items.add(file);
+  }
+
+  if(transfer.files.length>5){
+    alert('Maximum 5 photos par annonce.');
+    e.target.value='';
+    return;
+  }
+
+  photosInput.files=transfer.files;
+  photosInput.dispatchEvent(new Event('change',{bubbles:true}));
+
+  e.target.value='';
+});
+
   document.getElementById('photos').addEventListener('change',e=>{
 const files=[...e.target.files],preview=document.getElementById('preview');
 preview.innerHTML='';
