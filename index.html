@@ -3740,12 +3740,54 @@ Administration
   </button>
 </div>
   <span class="hint">Cochez si le prix peut être discuté.</span></div>
-<div class="field full" id="photoField"><label for="photos">Photos de l'annonce</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="hint" id="photoHint">JPG, PNG ou WebP. Maximum 5 photos de 2 Mo chacune.</span><div class="preview" id="preview"></div>
-<div id="existingPhotoManager" style="display:none;margin-top:10px"></div>
+
+<div class="field full" id="photoField">
+  <label>Photos de l'annonce</label>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+    <button type="button" class="btn btn-orange"
+      onclick="document.getElementById('cameraPhotoInput').click()">
+      📷 Prendre une photo
+    </button>
+
+    <button type="button" class="btn btn-outline"
+      onclick="document.getElementById('photos').click()">
+      🖼️ Choisir dans la galerie
+    </button>
+  </div>
+
+  <input id="photos" type="file"
+    accept="image/jpeg,image/png,image/webp"
+    multiple style="display:none">
+
+  <input id="cameraPhotoInput" type="file"
+    accept="image/jpeg,image/png,image/webp"
+    capture="environment" style="display:none">
+
+  <span class="hint" id="photoHint">
+    Maximum 5 photos de 2 Mo chacune. Vous pouvez prendre plusieurs photos successivement.
+  </span>
+
+  <div class="preview" id="preview"></div>
+
+  <div id="existingPhotoManager"
+    style="display:none;margin-top:10px"></div>
 </div>
-<div class="field full"><label for="description">Description *</label><textarea id="description" required maxlength="1500" placeholder="Décrivez votre produit, service ou annonce…"></textarea></div>
-<div class="field full"><button class="btn btn-orange" id="publishSubmit" type="submit">Publier l'annonce</button><div class="statusline" id="publishStatus" role="status"></div></div>
+
+<div class="field full">
+  <label for="description">Description *</label>
+  <textarea id="description" required maxlength="1500"
+    placeholder="Décrivez votre produit, service ou annonce…"></textarea>
+</div>
+
+<div class="field full">
+  <button class="btn btn-orange" id="publishSubmit" type="submit">
+    Publier l'annonce
+  </button>
+  <div class="statusline" id="publishStatus" role="status"></div>
+</div>
 </div></form></div></div>
+
 
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="dialoghead"><h2 id="authTitle">Connexion</h2><button class="close" onclick="closeAuth()" aria-label="Fermer">×</button></div><p class="authnote" id="authIntro">Connectez-vous à votre compte GarangoDaaki.</p><form id="authForm"><div class="formgrid">
 <div class="field full" id="nameField" style="display:none"><label for="authName">Nom complet</label><input id="authName" autocomplete="name" maxlength="100"></div>
