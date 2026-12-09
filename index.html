@@ -7225,6 +7225,27 @@ personalForm.append(
 );
 
 personalBox.append(personalBtn,personalForm);
+  
+const shareMyShopBtn = document.createElement('a');
+
+const myShopUrl = window.location.origin +
+  '/?vendeur=' + encodeURIComponent(currentUser.id);
+
+const myShopText =
+  'Découvrez ma boutique sur GarangoDaaki : ' + myShopUrl;
+
+shareMyShopBtn.href =
+  'https://wa.me/?text=' + encodeURIComponent(myShopText);
+
+shareMyShopBtn.target = '_blank';
+shareMyShopBtn.rel = 'noopener noreferrer';
+shareMyShopBtn.className = 'btn';
+shareMyShopBtn.textContent = '📲 Partager ma boutique sur WhatsApp';
+shareMyShopBtn.style.cssText =
+  'display:block;width:100%;box-sizing:border-box;text-align:center;background:#168b4c;color:white;padding:12px;border-radius:10px;font-weight:800;margin-top:12px;text-decoration:none';
+
+personalBox.appendChild(shareMyShopBtn);
+
 box.appendChild(personalBox);
   
 // ===== PROFIL PROFESSIONNEL =====
