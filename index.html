@@ -5403,8 +5403,13 @@ image.onerror=()=>{
 
 image.src=img;
 image.style.cursor='pointer';
-card.querySelector('h3').textContent=item.title;
-  const listingTitle = card.querySelector('h3');
+const listingTitle = card.querySelector('h3');
+const listingLink = document.createElement('a');
+listingLink.href = getListingPublicUrl(item);
+listingLink.textContent = item.title;
+listingLink.setAttribute('aria-label', 'Voir l’annonce : ' + item.title);
+listingLink.style.cssText = 'color:inherit;text-decoration:none';
+listingTitle.appendChild(listingLink);
 const photoCount = card.querySelector('.photo-count-badge');
 
 if(photoCount && listingTitle){
